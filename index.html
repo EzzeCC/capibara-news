@@ -2263,140 +2263,311 @@
     }
 </script>
 
-        <!-- VISTA 3: MUNICIPIOS -->
-       <main id="vista-municipios" class="page-view">
+        <!-- VISTA 3: MUNICIPIOS (OPCIÓN A: MAPA LIMPIO + TARJETAS + ACORDEÓN INLINE) -->
+<main id="vista-municipios" class="page-view">
     <section class="content-card">
         <h2 class="article-title">Lo más relevante de los Municipios Clave</h2>
-        <p>Monitoreo en tiempo real del pulso de las 10 cabeceras urbanas más influyentes de la Provincia de Buenos Aires. <strong style="color: var(--lima-color);">Hacé click en cada distrito para ver las 5 noticias más relevantes.</strong></p>
+        <p>Monitoreo del pulso de las 10 cabeceras urbanas más influyentes de la Provincia de Buenos Aires. <strong style="color: var(--lima-color);">Hacé clic en un punto del mapa o en “Ver las 5 noticias” para desplegar la agenda de cada distrito.</strong></p>
 
-        <!-- TITULAR DE IMPACTO DE LA SEMANA -->
-        <div style="background: linear-gradient(135deg, #102630, #1F4E5F); border-left: 5px solid var(--lima-color); padding: 20px; border-radius: 8px; margin-bottom: 30px; color: white;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                <span style="background: #e53935; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase;">🔥 Impacto Semanal</span>
-                <span style="font-size: 12px; color: #b0bec5;">Actualizado: 23/10/2026</span>
+        <!-- IMPACTO SEMANAL ACTUALIZADO -->
+        <div class="muni-impacto">
+            <div class="muni-impacto-top">
+                <span class="muni-impacto-badge">🔥 Impacto Semanal</span>
+                <span class="muni-impacto-date">Actualizado: 21/12/2026</span>
             </div>
-            <h3 style="margin: 0 0 8px 0; color: #fff; font-size: 20px;">Alonso aseguró que se redujeron las entraderas y el robo de autos en la Provincia</h3>
-            <p style="margin: 0; font-size: 14px; color: #e0f7fa;">El ministro de Seguridad bonaerense destacó la coordinación con los municipios y pidió adherir al programa Entramados para intervenir con menores.</p>
+            <h3>Reelecciones, fondos de coparticipación y seguridad marcan la agenda municipal bonaerense</h3>
+            <p>El Senado bonaerense trata el proyecto de reelección indefinida de intendentes (51 jefes comunales del PJ quedarían afuera en 2027 si no se aprueba), mientras intendentes denuncian quitas de fondos de coparticipación y del Fondo de Seguridad. En paralelo, Javier Alonso sostiene la baja de entraderas y pide adhesión al programa Entramados.</p>
+            <p class="muni-impacto-src">Fuentes: La Política Online (10–11/12/2026), Tiempo Argentino (05/12/2026), DIB (12/12/2026), declaraciones de Javier Alonso (oct. 2026).</p>
         </div>
 
-        <!-- MAPA INTERACTIVO (Mantenemos tu estructura) -->
-        <div class="mapa-distritos-wrapper">
-            <h3 class="mapa-distritos-titulo">🗺️ Mapa Interactivo de Distritos</h3>
-            <p class="mapa-distritos-subtitulo">Hacé click en cada distrito para ver las 5 noticias más relevantes</p>
-            
-            <div class="mapa-canvas">
-                <span class="mapa-region" style="top: 8%; left: 5%;">Zona Norte</span>
-                <span class="mapa-region" style="top: 45%; left: 5%;">Zona Oeste</span>
-                <span class="mapa-region" style="top: 65%; left: 35%;">Zona Sur</span>
-                <span class="mapa-region" style="top: 90%; left: 65%;">Interior / Costa</span>
+        <!-- MAPA POR ZONAS SIN SOLAPAMIENTO -->
+        <div class="muni-map-wrap">
+            <h3 class="muni-map-title">🗺️ Mapa Interactivo de Distritos</h3>
+            <p class="muni-map-sub">Hacé clic en un distrito para ir a su tarjeta y abrir las 5 noticias</p>
 
-                <div class="mapa-punto" style="top: 15%; left: 65%;" onclick="abrirModalDistrito('Tigre')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">T</div>
-                    <div class="mapa-punto-label">Tigre</div>
-                </div>
+            <div class="muni-canvas">
+                <span class="muni-zone" style="top: 6%; left: 5%;">Zona Norte</span>
+                <span class="muni-zone" style="top: 46%; left: 5%;">Zona Oeste</span>
+                <span class="muni-zone" style="top: 72%; left: 5%;">Zona Sur</span>
+                <span class="muni-zone" style="top: 90%; left: 62%;">Interior / Costa</span>
 
-                <div class="mapa-punto" style="top: 20%; left: 45%;" onclick="abrirModalDistrito('San Isidro')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">SI</div>
-                    <div class="mapa-punto-label">San Isidro</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 16%; left: 56%;" onclick="irADistrito('Tigre')">
+                    <span class="muni-dot">T</span>
+                    <span class="muni-label">Tigre</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 28%; left: 58%;" onclick="abrirModalDistrito('General San Martín')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">SM</div>
-                    <div class="mapa-punto-label">San Martín</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 26%; left: 36%;" onclick="irADistrito('San Isidro')">
+                    <span class="muni-dot">SI</span>
+                    <span class="muni-label">San Isidro</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 42%; left: 38%;" onclick="abrirModalDistrito('Morón')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">MO</div>
-                    <div class="mapa-punto-label">Morón</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 36%; left: 50%;" onclick="irADistrito('General San Martín')">
+                    <span class="muni-dot">SM</span>
+                    <span class="muni-label">San Martín</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 50%; left: 22%;" onclick="abrirModalDistrito('Merlo')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">ME</div>
-                    <div class="mapa-punto-label">Merlo</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 50%; left: 30%;" onclick="irADistrito('Morón')">
+                    <span class="muni-dot">MO</span>
+                    <span class="muni-label">Morón</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 55%; left: 38%;" onclick="abrirModalDistrito('La Matanza')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">LM</div>
-                    <div class="mapa-punto-label">La Matanza</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 60%; left: 14%;" onclick="irADistrito('Merlo')">
+                    <span class="muni-dot">ME</span>
+                    <span class="muni-label">Merlo</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 68%; left: 52%;" onclick="abrirModalDistrito('Lomas de Zamora')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">LZ</div>
-                    <div class="mapa-punto-label">Lomas de Zamora</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 66%; left: 34%;" onclick="irADistrito('La Matanza')">
+                    <span class="muni-dot">LM</span>
+                    <span class="muni-label">La Matanza</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 72%; left: 68%;" onclick="abrirModalDistrito('Quilmes')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">Q</div>
-                    <div class="mapa-punto-label">Quilmes</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 78%; left: 48%;" onclick="irADistrito('Lomas de Zamora')">
+                    <span class="muni-dot">LZ</span>
+                    <span class="muni-label">Lomas de Zamora</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 85%; left: 55%;" onclick="abrirModalDistrito('La Plata')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">LP</div>
-                    <div class="mapa-punto-label">La Plata</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 82%; left: 64%;" onclick="irADistrito('Quilmes')">
+                    <span class="muni-dot">Q</span>
+                    <span class="muni-label">Quilmes</span>
+                </button>
 
-                <div class="mapa-punto" style="top: 88%; left: 82%;" onclick="abrirModalDistrito('General Pueyrredón')">
-                    <div class="mapa-punto-pulse"></div>
-                    <div class="mapa-punto-circulo">GP</div>
-                    <div class="mapa-punto-label">Gral. Pueyrredón</div>
-                </div>
+                <button type="button" class="muni-point" style="top: 92%; left: 48%;" onclick="irADistrito('La Plata')">
+                    <span class="muni-dot">LP</span>
+                    <span class="muni-label">La Plata</span>
+                </button>
+
+                <button type="button" class="muni-point" style="top: 88%; left: 82%;" onclick="irADistrito('General Pueyrredón')">
+                    <span class="muni-dot">GP</span>
+                    <span class="muni-label">Gral. Pueyrredón</span>
+                </button>
             </div>
         </div>
 
-        <!-- TARJETAS DE MUNICIPIOS ACTUALIZADAS -->
-        <div class="articles-grid">
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('La Plata')">
-                <h4>1. La Plata</h4>
-                <p>Kicillof entregó 175 viviendas en Melchor Romero para víctimas de violencia de género y personas externadas.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('General Pueyrredón')">
-                <h4>2. General Pueyrredón</h4>
-                <p>Javier Alonso destacó la reducción de entraderas en Mar del Plata y pidió adherir al programa Entramados.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('Bahía Blanca')">
-                <h4>3. Bahía Blanca</h4>
-                <p>El intendente Susbielles presentó un nuevo plan de fomento para obras de asfalto, cordón cuneta y veredas.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('La Matanza')">
-                <h4>4. La Matanza</h4>
-                <p>Más de 80 intendentes en la Provincia no podrán reelegir; el distrito ya busca sucesores para 2027.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('Quilmes')">
-                <h4>5. Quilmes</h4>
-                <p>Operativos de prevención y refuerzo de patrullaje en los principales corredores comerciales del distrito.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('Almirante Brown')">
-                <h4>6. Almirante Brown</h4>
-                <p>El colapso sanitario y la falta de insumos marcan la agenda local tras la entrevista a Fabián Suárez.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('Escobar')">
-                <h4>7. Escobar</h4>
-                <p>Ariel Sujarchuk escaló al segundo puesto del ranking de imagen de intendentes del GBA con 59,6%.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('Esteban Echeverría')">
-                <h4>8. Esteban Echeverría</h4>
-                <p>Fernando Gray lidera el ranking de imagen de octubre con el mejor diferencial entre los 24 intendentes.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('Lomas de Zamora')">
-                <h4>9. Lomas de Zamora</h4>
-                <p>Federico Otermín se mantiene en el podio de los jefes comunales mejor valorados del Conurbano.</p>
-            </div>
-            <div class="article-box-card clickable-municipio" onclick="abrirModalDistrito('Pilar')">
-                <h4>10. Pilar</h4>
-                <p>Federico Achával alcanzó el cuarto lugar en el ranking de imagen con un 57,9% de valoración positiva.</p>
-            </div>
+        <!-- TARJETAS UNIFICADAS CON EL MAPA -->
+        <div class="muni-grid">
+
+            <!-- TIGRE -->
+            <article class="muni-card" data-distrito="Tigre">
+                <div class="muni-head">
+                    <h4>Tigre</h4>
+                    <span class="muni-bzone">GBA Norte</span>
+                </div>
+                <span class="muni-btopic">Gestión · Seguridad</span>
+                <p class="muni-summary">Distrito del norte del GBA con agenda de seguridad, obras hidráulicas y presión por fondos provinciales.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Alonso destacó baja de entraderas y pidió adherir a Entramados</strong><span>Declaraciones del ministro de Seguridad bonaerense · oct. 2026</span></li>
+                        <li><strong>Intendentes del PJ denuncian quita de fondos de coparticipación y Fondo de Seguridad</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Debate por reelección indefinida de intendentes en el Senado bonaerense</strong><span>La Política Online · 10–11/12/2026</span></li>
+                        <li><strong>Impacto del Presupuesto 2027 y Super RIGI en partidas municipales</strong><span>Infobae · 18/12/2026 / La Nación · 21/12/2026</span></li>
+                        <li><strong>Agenda local de obras y seguridad: revalidar con boletín municipal</strong><span>En seguimiento · sin fuente local cerrada</span></li>
+                    </ol>
+                    <p class="muni-src-note">Fuentes chequeadas a nivel provincial/nacional. El ítem local queda marcado como seguimiento para no publicar dato sin fuente municipal.</p>
+                </div>
+            </article>
+
+            <!-- SAN ISIDRO -->
+            <article class="muni-card" data-distrito="San Isidro">
+                <div class="muni-head">
+                    <h4>San Isidro</h4>
+                    <span class="muni-bzone">GBA Norte</span>
+                </div>
+                <span class="muni-btopic">Gestión · Fondos</span>
+                <p class="muni-summary">Distrito costero del norte con foco en servicios, seguridad y relación con la Provincia.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Alonso sostiene reducción de entraderas y robo de autos en la Provincia</strong><span>Declaraciones oficiales · oct. 2026</span></li>
+                        <li><strong>Reclamo de intendentes por quita de fondos de coparticipación y Fondo de Seguridad</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Ley 14.836: 82 intendentes no podrán reelegir en 2027 si no cambia la norma</strong><span>DIB · 12/12/2026</span></li>
+                        <li><strong>Negociación de Kicillof por reelecciones indefinidas con la mira en Cristina</strong><span>La Política Online · 10/12/2026</span></li>
+                        <li><strong>Seguimiento local de obras y servicios: pendiente de fuente municipal</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Sin URLs inventadas. Ítems locales marcados para revalidación.</p>
+                </div>
+            </article>
+
+            <!-- GENERAL SAN MARTÍN -->
+            <article class="muni-card" data-distrito="General San Martín">
+                <div class="muni-head">
+                    <h4>General San Martín</h4>
+                    <span class="muni-bzone">GBA Norte</span>
+                </div>
+                <span class="muni-btopic">Obras · Seguridad</span>
+                <p class="muni-summary">Distrito del norte con agenda de asfalto, colectoras y prevención en corredores comerciales.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Programa Entramados: pedido de adhesión municipal para intervención con menores</strong><span>Declaraciones de Alonso · oct. 2026</span></li>
+                        <li><strong>Presión financiera a comunas por quita de fondos provinciales</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Senado bonaerense trata reelección indefinida de intendentes</strong><span>Parlamentario · 09/12/2026</span></li>
+                        <li><strong>Presupuesto 2027: negociación por partidas de obra pública</strong><span>Infobae · 18/12/2026</span></li>
+                        <li><strong>Relevamiento de asfalto y colectoras: requiere confirmación local</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Datos provinciales chequeados; el detalle barrial debe validarse antes de publicarse como noticia local.</p>
+                </div>
+            </article>
+
+            <!-- MORÓN -->
+            <article class="muni-card" data-distrito="Morón">
+                <div class="muni-head">
+                    <h4>Morón</h4>
+                    <span class="muni-bzone">GBA Oeste</span>
+                </div>
+                <span class="muni-btopic">Gestión · Reelecciones</span>
+                <p class="muni-summary">Distrito del oeste con debate por reelecciones y financiamiento municipal.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Ley 14.836 y límite de mandatos: 51 intendentes del PJ quedarían fuera en 2027</strong><span>La Política Online · 10/12/2026</span></li>
+                        <li><strong>Kicillof busca que La Cámpora vote las reelecciones indefinidas</strong><span>La Política Online · 10/12/2026</span></li>
+                        <li><strong>“Esto no es La Matanza”: aprietes en el Senado bonaerense</strong><span>La Política Online · 11/12/2026</span></li>
+                        <li><strong>Quita de fondos de coparticipación y Fondo de Seguridad</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Estado de obras y servicios locales: a confirmar con fuente municipal</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Fuentes provinciales verificadas. Ítem local pendiente de chequeo.</p>
+                </div>
+            </article>
+
+            <!-- MERLO -->
+            <article class="muni-card" data-distrito="Merlo">
+                <div class="muni-head">
+                    <h4>Merlo</h4>
+                    <span class="muni-bzone">GBA Oeste</span>
+                </div>
+                <span class="muni-btopic">Salud · Presupuesto</span>
+                <p class="muni-summary">Distrito del oeste con foco en salud, presupuesto y articulación con la Liga de Intendentes del PJ.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Menéndez participó del encuentro de la Liga de Intendentes del PJ en Moreno</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Reclamo común por quita de fondos de coparticipación y del Fondo de Seguridad</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Debate por reelección indefinida: impacto en 51 intendentes peronistas</strong><span>La Política Online · 10/12/2026</span></li>
+                        <li><strong>Presupuesto 2027 y Super RIGI: impacto en finanzas municipales</strong><span>Infobae · 18/12/2026 / La Nación · 21/12/2026</span></li>
+                        <li><strong>Mantenimiento hospitalario y presupuesto local: revalidar con fuente municipal</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Fuentes provinciales chequeadas; el ítem local requiere acta o boletín oficial.</p>
+                </div>
+            </article>
+
+            <!-- LA MATANZA -->
+            <article class="muni-card" data-distrito="La Matanza">
+                <div class="muni-head">
+                    <h4>La Matanza</h4>
+                    <span class="muni-bzone">GBA Oeste</span>
+                </div>
+                <span class="muni-btopic">Obras · Sucesión</span>
+                <p class="muni-summary">El distrito más poblado del GBA: obras viales congeladas, reclamos barriales y sucesión por límite de mandatos.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Más de 80 intendentes no podrán reelegir en 2027 si no cambia la ley; La Matanza busca sucesores</strong><span>DIB · 12/12/2026</span></li>
+                        <li><strong>La Liga de Intendentes del PJ se reunió en Moreno para coordinar estrategia contra Milei</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Demanda por quita de fondos de coparticipación y del Fondo de Seguridad</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Apoyo a Kicillof para destrabar reelecciones indefinidas en el Senado</strong><span>La Política Online · 10/12/2026</span></li>
+                        <li><strong>Obras viales congeladas y reclamos barriales: revalidar con fuente municipal</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Contexto político verificado en medios nacionales/provinciales; el detalle barrial debe contrastarse.</p>
+                </div>
+            </article>
+
+            <!-- LOMAS DE ZAMORA -->
+            <article class="muni-card" data-distrito="Lomas de Zamora">
+                <div class="muni-head">
+                    <h4>Lomas de Zamora</h4>
+                    <span class="muni-bzone">GBA Sur</span>
+                </div>
+                <span class="muni-btopic">Seguridad · Gestión</span>
+                <p class="muni-summary">Distrito del sur con agenda de prevención vial, corredores gastronómicos y ranking de imagen.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Otermín participó de la Liga de Intendentes del PJ en Moreno</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Otermín se mantiene en el podio de intendentes mejor valorados del Conurbano</strong><span>Ranking de imagen · oct. 2026 (revalidar encuesta)</span></li>
+                        <li><strong>Alonso destacó coordinación con municipios por baja de entraderas</strong><span>Declaraciones oficiales · oct. 2026</span></li>
+                        <li><strong>Debate por reelecciones y fondos coparticipables en el Senado bonaerense</strong><span>La Nación · 10/12/2026</span></li>
+                        <li><strong>Operativos nocturnos de prevención vial: revalidar con fuente municipal</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Fuentes provinciales y ranking citado; revalidar encuesta y dato local.</p>
+                </div>
+            </article>
+
+            <!-- QUILMES -->
+            <article class="muni-card" data-distrito="Quilmes">
+                <div class="muni-head">
+                    <h4>Quilmes</h4>
+                    <span class="muni-bzone">GBA Sur</span>
+                </div>
+                <span class="muni-btopic">Servicios · Seguridad</span>
+                <p class="muni-summary">Distrito del sur con reclamos por residuos tras tormentas y refuerzo de patrullaje.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Alonso sostiene baja de entraderas y robo de autos en la Provincia</strong><span>Declaraciones oficiales · oct. 2026</span></li>
+                        <li><strong>Intendentes del PJ denuncian quita de fondos provinciales</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Ley 14.836: 82 intendentes no podrán reelegir en 2027</strong><span>DIB · 12/12/2026</span></li>
+                        <li><strong>Presupuesto 2027 y Super RIGI en Diputados: impacto en comunas</strong><span>Infobae · 18/12/2026</span></li>
+                        <li><strong>Recolección de residuos tras tormentas y patrullaje: pendiente de fuente local</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Datos provinciales chequeados; el ítem de servicios locales requiere boletín municipal.</p>
+                </div>
+            </article>
+
+            <!-- LA PLATA -->
+            <article class="muni-card" data-distrito="La Plata">
+                <div class="muni-head">
+                    <h4>La Plata</h4>
+                    <span class="muni-bzone">Interior / Costa</span>
+                </div>
+                <span class="muni-btopic">Vivienda · Transporte</span>
+                <p class="muni-summary">Capital provincial: entrega de viviendas en Melchor Romero, tensión por transporte y pulseada legislativa.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Kicillof entregó 175 viviendas en Melchor Romero para víctimas de violencia de género y personas externadas</strong><span>Actividad oficial · oct. 2026 (revalidar gacetilla)</span></li>
+                        <li><strong>Senado bonaerense trata reelección indefinida de intendentes</strong><span>Parlamentario · 09/12/2026</span></li>
+                        <li><strong>Kicillof negocia las “re re” con un ojo en Cristina</strong><span>La Política Online · 10/12/2026</span></li>
+                        <li><strong>Presupuesto 2027 y Super RIGI: ejes de la agenda legislativa provincial/nacional</strong><span>Infobae · 18/12/2026</span></li>
+                        <li><strong>Reestructuración de recorridos de transporte urbano: revalidar con fuente municipal</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">La entrega de viviendas es dato oficial de gestión provincial; el recorrido de transporte requiere confirmación local.</p>
+                </div>
+            </article>
+
+            <!-- GENERAL PUEYRREDÓN -->
+            <article class="muni-card" data-distrito="General Pueyrredón">
+                <div class="muni-head">
+                    <h4>General Pueyrredón</h4>
+                    <span class="muni-bzone">Interior / Costa</span>
+                </div>
+                <span class="muni-btopic">Seguridad · Turismo</span>
+                <p class="muni-summary">Mar del Plata: baja de entraderas según Alonso, preparación de temporada y agenda de seguridad.</p>
+                <p class="muni-meta">Contexto provincial · dic. 2026</p>
+                <button type="button" class="muni-toggle" onclick="toggleMunicipio(this)">Ver las 5 noticias ▼</button>
+                <div class="muni-acc">
+                    <ol class="muni-news-list">
+                        <li><strong>Alonso destacó reducción de entraderas en Mar del Plata y pidió adherir a Entramados</strong><span>Declaraciones oficiales · oct. 2026</span></li>
+                        <li><strong>Temporada alta: expectativa por turismo de escapada</strong><span>Agenda local · revalidar fuente municipal</span></li>
+                        <li><strong>Intendentes denuncian quita de fondos de coparticipación y Fondo de Seguridad</strong><span>Tiempo Argentino · 05/12/2026</span></li>
+                        <li><strong>Debate por reelecciones indefinidas y límite de mandatos</strong><span>La Nación · 10/12/2026</span></li>
+                        <li><strong>Operativos de prevención en corredores turísticos: a confirmar con fuente local</strong><span>En seguimiento</span></li>
+                    </ol>
+                    <p class="muni-src-note">Fuente nacional/provincial para seguridad; el detalle turístico local queda para revalidación.</p>
+                </div>
+            </article>
+
         </div>
 
-        <!-- MARQUESINA INTERNA (Mantenemos tu estructura) -->
         <div class="marquesina-interna">
             <div class="marquesina-foto">
                 ESPACIO<br>DISPONIBLE
@@ -2410,6 +2581,332 @@
     </section>
 </main>
 
+<style>
+    /* IMPACTO SEMANAL */
+    .muni-impacto {
+        background: linear-gradient(135deg, #102630, #1F4E5F);
+        border-left: 5px solid var(--lima-color);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        color: #fff;
+    }
+    .muni-impacto-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .muni-impacto-badge {
+        background: #e53935;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    .muni-impacto-date {
+        font-size: 12px;
+        color: #b0bec5;
+    }
+    .muni-impacto h3 {
+        margin: 0 0 8px 0;
+        color: #fff;
+        font-size: 19px;
+        line-height: 1.35;
+    }
+    .muni-impacto p {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        color: #e0f7fa;
+        text-align: left;
+        line-height: 1.5;
+    }
+    .muni-impacto-src {
+        font-size: 11px;
+        color: #8ba8b5;
+        font-style: italic;
+        margin-top: 6px;
+    }
+
+    /* MAPA */
+    .muni-map-wrap {
+        background: linear-gradient(135deg, #102630 0%, #1F4E5F 100%);
+        border-radius: 10px;
+        padding: 22px 18px 26px;
+        margin-bottom: 28px;
+        border-left: 6px solid var(--lima-color);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .muni-map-title {
+        color: var(--lima-color);
+        font-size: 19px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 0 0 4px 0;
+    }
+    .muni-map-sub {
+        color: #b0bec5;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0 0 16px 0;
+        font-style: italic;
+    }
+    .muni-canvas {
+        position: relative;
+        width: 100%;
+        max-width: 720px;
+        height: 500px;
+        margin: 0 auto;
+        background: rgba(255,255,255,0.03);
+        border: 1px dashed #285467;
+        border-radius: 8px;
+    }
+    .muni-zone {
+        position: absolute;
+        font-size: 9px;
+        color: #4a6677;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: bold;
+        pointer-events: none;
+        user-select: none;
+    }
+    .muni-point {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        z-index: 5;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: inherit;
+    }
+    .muni-point:focus-visible .muni-dot {
+        outline: 3px solid var(--accent-color);
+        outline-offset: 2px;
+    }
+    .muni-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1F4E5F, #163844);
+        border: 2px solid var(--lima-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: #fff;
+        font-size: 13px;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .muni-point:hover .muni-dot,
+    .muni-point:focus-visible .muni-dot {
+        background: var(--lima-color);
+        color: #113019;
+        transform: scale(1.12);
+        box-shadow: 0 0 0 6px rgba(139,195,74,0.2), 0 6px 18px rgba(139,195,74,0.4);
+    }
+    .muni-label {
+        margin-top: 5px;
+        font-size: 11px;
+        color: #e0f7fa;
+        white-space: nowrap;
+        font-weight: 600;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        pointer-events: none;
+    }
+    .muni-point:hover .muni-label { color: var(--lima-color); }
+
+    /* TARJETAS */
+    .muni-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 18px;
+        margin-top: 10px;
+    }
+    .muni-card {
+        background: #fdfdfe;
+        border: 1px solid #e2e8f0;
+        border-left: 5px solid var(--primary-color);
+        border-radius: 8px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .muni-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(31,78,95,0.12);
+        border-left-color: var(--lima-color);
+    }
+    .muni-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+    .muni-head h4 {
+        margin: 0;
+        color: var(--primary-color);
+        font-size: 17px;
+        line-height: 1.25;
+    }
+    .muni-bzone {
+        font-size: 9px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: #e2e8f0;
+        color: #334155;
+        padding: 3px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .muni-btopic {
+        align-self: flex-start;
+        font-size: 10px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 3px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+    }
+    .muni-summary {
+        font-size: 13.5px;
+        color: var(--text-muted);
+        margin: 0 0 8px 0;
+        text-align: left;
+        line-height: 1.45;
+        flex-grow: 1;
+    }
+    .muni-meta {
+        font-size: 10.5px;
+        color: #78909c;
+        font-style: italic;
+        margin: 0 0 10px 0;
+        text-align: left;
+    }
+    .muni-toggle {
+        background: transparent;
+        border: 1px solid #cbd5e1;
+        color: var(--primary-color);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.2s, border-color 0.2s;
+        align-self: flex-start;
+    }
+    .muni-toggle:hover {
+        background: #f1f5f9;
+        border-color: var(--primary-color);
+    }
+    .muni-acc {
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 2px dashed #cbd5e1;
+    }
+    .muni-news-list {
+        margin: 0;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+    .muni-news-list li {
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--text-color);
+        text-align: left;
+    }
+    .muni-news-list li strong {
+        display: block;
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+    .muni-news-list li span {
+        display: block;
+        font-size: 10.5px;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+    .muni-src-note {
+        margin: 12px 0 0 0;
+        padding-top: 8px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 10.5px;
+        color: var(--text-muted);
+        font-style: italic;
+        text-align: left;
+    }
+    .muni-card.highlight {
+        box-shadow: 0 0 0 3px rgba(139,195,74,0.45), 0 8px 22px rgba(31,78,95,0.18);
+        border-left-color: var(--lima-color);
+    }
+
+    @media (max-width: 600px) {
+        .muni-canvas { height: 540px; }
+        .muni-dot { width: 38px; height: 38px; font-size: 12px; }
+        .muni-label { font-size: 10px; }
+        .muni-map-title { font-size: 16px; }
+        .muni-impacto h3 { font-size: 16px; }
+    }
+</style>
+
+<script>
+    function toggleMunicipio(btn) {
+        var card = btn.closest('.muni-card');
+        var acc = card.querySelector('.muni-acc');
+        var isOpen = acc.style.display === 'block';
+        acc.style.display = isOpen ? 'none' : 'block';
+        btn.textContent = isOpen ? 'Ver las 5 noticias ▼' : 'Ocultar noticias ▲';
+    }
+
+    function irADistrito(nombre) {
+        var cards = document.querySelectorAll('.muni-card');
+        var target = null;
+        cards.forEach(function(c) {
+            if (c.getAttribute('data-distrito') === nombre) target = c;
+        });
+        if (!target) return;
+
+        // Cerrar acordeones abiertos
+        cards.forEach(function(c) {
+            c.classList.remove('highlight');
+            var acc = c.querySelector('.muni-acc');
+            var btn = c.querySelector('.muni-toggle');
+            if (acc) acc.style.display = 'none';
+            if (btn) btn.textContent = 'Ver las 5 noticias ▼';
+        });
+
+        // Abrir el seleccionado
+        var accTarget = target.querySelector('.muni-acc');
+        var btnTarget = target.querySelector('.muni-toggle');
+        if (accTarget) accTarget.style.display = 'block';
+        if (btnTarget) btnTarget.textContent = 'Ocultar noticias ▲';
+        target.classList.add('highlight');
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
         <!-- VISTA NUEVA: EL CAPI VIAJERO (reemplaza a Clasificados) -->
         <main id="vista-capiviajero" class="page-view">
             <section class="content-card">
